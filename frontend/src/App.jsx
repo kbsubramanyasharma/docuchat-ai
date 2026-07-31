@@ -27,7 +27,7 @@ function App() {
     formData.append("file", file);
 
     try {
-      const response = await axios.post("http://localhost:8000/upload-document", formData);
+      const response = await axios.post("/upload-document", formData);
       setUploadStatus({ state: 'success', message: `Successfully processed! Database saved ${response.data.chunks_saved_to_db} chunks.` });
     } catch (error) {
       console.error(error);
@@ -44,7 +44,7 @@ function App() {
     setIsLoading(true);
 
     try {
-      const response = await axios.post(`http://localhost:8000/ask-question?question=${encodeURIComponent(question)}`);
+      const response = await axios.post(`/ask-question?question=${encodeURIComponent(question)}`);
       setChatHistory([...newHistory, { role: "ai", text: response.data.answer }]);
     } catch (error) {
       console.error(error);
