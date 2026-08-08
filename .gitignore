@@ -25,3 +25,6 @@ yarn-error.log*
 # OS related
 .DS_Store
 Thumbs.db
+
+# Editor settings
+.vscode/

@@ -2,6 +2,7 @@ fastapi
 uvicorn[standard]
 python-dotenv
 pymongo
+dnspython
 google-generativeai
 PyPDF2
 python-multipart
