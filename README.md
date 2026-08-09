@@ -1,19 +1,36 @@
-# DocuChat AI -> Docker -> AWS EC2 (Free Tier): Corrected Guide
+# DocuChat AI — Docker & AWS EC2 Deployment
 
-This README now documents the app exactly as implemented in this repository.
+> A RAG-based document Q&A application built with FastAPI and React, containerized with Docker, and deployed on AWS EC2.
 
-## Actual project behavior
+This README documents the application exactly as implemented in this repository.
 
-- Backend is only `backend/main.py`.
+## Tech Stack
+
+- **Backend:** Python, FastAPI
+- **Frontend:** React, JavaScript, Nginx
+- **Database:** MongoDB Atlas
+- **AI:** Google Gemini, RAG, Vector Embeddings
+- **DevOps:** Docker, Docker Compose, Linux
+- **Cloud:** AWS EC2
+
+---
+
+## Actual Project Behavior
+
+- Backend entry point is `backend/main.py`.
 - Backend uses MongoDB Atlas + Atlas Vector Search + Gemini.
 - Routes:
-  - `POST /upload-document` (PDF only)
-  - `POST /ask-question`
-- No `/history` and no `/reset`.
+  - `POST /upload-document` — PDF upload and processing
+  - `POST /ask-question` — Ask questions about the document
+- No `/history` and no `/reset` endpoints.
 - Frontend is JavaScript (`frontend/src/App.jsx`), not TypeScript.
-- Chat history is browser state only (not persisted in backend).
+- Chat history is browser state only and is not persisted in the backend.
 
-## Dockerized setup added in this repo
+---
+
+## Dockerized Setup
+
+The following Docker configuration was added to the project:
 
 - `backend/requirements.txt`
 - `backend/Dockerfile`
@@ -23,58 +40,21 @@ This README now documents the app exactly as implemented in this repository.
 - `frontend/.dockerignore`
 - `docker-compose.yml`
 
-## Required env file
+### Docker Architecture
 
-Create `backend/.env`:
-
-```env
-MONGO_URI=mongodb+srv://<user>:<password>@<cluster-url>/<dbname>?retryWrites=true&w=majority
-GEMINI_API_KEY=your_actual_gemini_key
-```
-
-## Frontend API URL fix (already applied)
-
-`frontend/src/App.jsx` now uses relative API paths:
-
-- `/upload-document`
-- `/ask-question?...`
-
-This is required so the same build works behind Nginx on localhost and EC2.
-
-## Local run (Docker Compose)
-
-```bash
-docker compose build
-docker compose up
-```
-
-Open `http://localhost`.
-
-Useful logs:
-
-```bash
-docker compose logs -f backend
-```
-
-Stop:
-
-```bash
-docker compose down
-```
-
-## EC2 deployment summary
-
-1. Launch Ubuntu EC2 with inbound rules:
-   - SSH 22 from My IP
-   - HTTP 80 from `0.0.0.0/0`
-2. Install Docker Engine + Docker Compose plugin.
-3. Clone repo on instance.
-4. Create `backend/.env` on instance with real values.
-5. Run:
-
-```bash
-docker compose build
-docker compose up -d
-```
-
-Then open: `http://<EC2-PUBLIC-IP>`.
+```text
+Docker Compose
+      |
+      +-------------------+
+      |                   |
+      v                   v
+Backend Container    Frontend Container
+      |                   |
+      v                   v
+FastAPI + Uvicorn    React + Nginx
+      |
+      v
+MongoDB Atlas
+      |
+      v
+Google Gemini
